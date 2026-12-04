@@ -143,7 +143,7 @@ def predict_today(games):
             continue
         p = game["HOME_WIN_PROB"]
         pick, conf = (game["HOME"], p) if p >= 0.5 else (game["AWAY"], 1 - p)
-        print(f"{game['AWAY']} @ {game['HOME']}: {pick} wins ({conf:.0%})")
+        print(f"{game['AWAY']} @ {game['HOME']}: {pick} wins ({conf:.2%})")
 
 def main():
     if not os.path.exists("games.csv") or not set(FEATURES) <= set(pd.read_csv("games.csv", nrows=0).columns):
