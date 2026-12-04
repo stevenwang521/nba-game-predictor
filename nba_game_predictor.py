@@ -124,7 +124,7 @@ def predict_today(games):
 
     schedule = fetch_schedule(today)
     if schedule.empty:
-        print(f"\nNo games today.")
+        print("\nNo games today.")
         return
 
     form = team_form(current)
@@ -136,7 +136,7 @@ def predict_today(games):
     schedule["HOME_WIN_PROB"] = float("nan")
     schedule.loc[has_form, "HOME_WIN_PROB"] = model.predict_proba(X[has_form])[:, 1]
 
-    print("\nPredictions for {today}:")
+    print(f"\nPredictions for {today}:")
     for _, game in schedule.iterrows():
         if pd.isna(game["HOME_WIN_PROB"]):
             print(f"{game['AWAY']} @ {game['HOME']}: not enough games played yet")
