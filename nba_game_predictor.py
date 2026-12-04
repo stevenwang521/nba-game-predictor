@@ -13,9 +13,9 @@ from datetime import date
 
 SEASONS = ["2018-19", "2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
 SEASON_IDS = ["22018", "22019", "22020", "22021", "22022", "22023", "22024", "22025"]
-COLS = ["FG_PCT", "FG3_PCT", "TOV", "O_RATING", "D_RATING", "WIN"]
-FEATURES = ["FG_PCT_AVG_HOME", "FG3_PCT_AVG_HOME", "TOV_AVG_HOME", "O_RATING_AVG_HOME", "D_RATING_AVG_HOME", "WIN_AVG_HOME",
-            "FG_PCT_AVG_AWAY", "FG3_PCT_AVG_AWAY", "TOV_AVG_AWAY", "O_RATING_AVG_AWAY", "D_RATING_AVG_AWAY", "WIN_AVG_AWAY"]
+COLS = ["FG_PCT", "FG3_PCT", "TOV", "AST", "O_RATING", "D_RATING", "WIN"]
+FEATURES = ["FG_PCT_AVG_HOME", "FG3_PCT_AVG_HOME", "TOV_AVG_HOME", "AST_AVG_HOME", "O_RATING_AVG_HOME", "D_RATING_AVG_HOME", "WIN_AVG_HOME",
+            "FG_PCT_AVG_AWAY", "FG3_PCT_AVG_AWAY", "TOV_AVG_AWAY", "AST_AVG_AWAY", "O_RATING_AVG_AWAY", "D_RATING_AVG_AWAY", "WIN_AVG_AWAY"]
 
 def current_season(today):
     start = today.year if today.month >= 10 else today.year - 1
@@ -124,7 +124,7 @@ def predict_today(games):
 
     schedule = fetch_schedule(today)
     if schedule.empty:
-        print("\nNo games today.")
+        print(f"\nNo games today.")
         return
 
     form = team_form(current)
@@ -146,7 +146,7 @@ def predict_today(games):
         print(f"{game['AWAY']} @ {game['HOME']}: {pick} wins ({conf:.0%})")
 
 def main():
-    if not os.path.exists("games.csv"):
+    if not os.path.exists("games.csv") or not set(FEATURES) <= set(pd.read_csv("games.csv", nrows=0).columns):
         save_games(build_matchups(add_rolling(add_stats(fetch_games(SEASONS)))))
     games = pd.read_csv("games.csv", dtype={"SEASON_ID": str, "GAME_ID": str})
 
